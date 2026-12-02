@@ -1,0 +1,419 @@
+Day 1:
+
+vector length: 1024
+EN vs LT translation: 0.878
+EN vs unrelated:      0.745
+
+Day 2:
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃ file                                                                                     ┃ status   ┃ chunks ┃ contexts ┃ seconds ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│ An_Embedded_Ergonomic_Posture_Monitoring_and_AI_Assisted_Home_Learning__2611.34669v1.pdf │ ingested │ 27     │ 0        │ 5.3     │
+│ Attack_Policy_Selection_can_Mislead_Monitor_Evaluators__2611.34934v1.pdf                 │ ingested │ 52     │ 0        │ 7.9     │
+│ AutoRSP_An_AI_Agent_for_Radar_Sensing_Pipeline_Design__2611.34754v1.pdf                  │ ingested │ 78     │ 0        │ 11.8    │
+│ CA_RAG_Constraint_Aligned_Retrieval_for_Structurally_Faithful_Long__2611.33497v1.pdf     │ ingested │ 62     │ 0        │ 9.2     │
+│ Conditional_Independence_Graph_Learning_from_Dependent_Data_Via_Time__2611.34616v1.pdf   │ ingested │ 166    │ 0        │ 24.8    │
+│ Confidence_Based_Adaptive_Retrieval_Fails_Where_It_Matters_Most_A__2611.33210v1.pdf      │ ingested │ 38     │ 0        │ 6.0     │
+│ Connecting_AI_Agents_to_Live_Discrete_Element_Simulations_via_the__2611.33926v1.pdf      │ ingested │ 101    │ 0        │ 15.4    │
+│ EMIP_Embodied_Multi_Party_Interaction_Platform__2611.29333v1.pdf                         │ ingested │ 80     │ 0        │ 12.5    │
+│ Efficient_Video_Retrieval_Augmented_Generation_via_Token_Allocation__2611.32938v1.pdf    │ ingested │ 74     │ 0        │ 11.3    │
+│ EgoUseBench_Benchmarking_Computer_Use_Agents_under_Evolving_First__2611.34466v1.pdf      │ ingested │ 101    │ 0        │ 15.7    │
+│ Evaluating_More_with_Less_Black_Box_Test_Selection_for_AI_Agents__2611.34617v1.pdf       │ ingested │ 79     │ 0        │ 12.3    │
+│ From_Telemetry_to_Intelligence_A_Data_Centric_Survey_of_O_RAN__2611.34262v1.pdf          │ ingested │ 164    │ 0        │ 24.3    │
+│ IteraSong_LLM_Guided_Iterative_Symbolic_Music_Creation_in_a_Web_DAW__2611.29225v1.pdf    │ ingested │ 17     │ 0        │ 2.4     │
+│ Kant_Q_A_Q_Learning_Algorithm_for_Kantian_Equilibrium_in_Symmetric__2611.34536v1.pdf     │ ingested │ 59     │ 0        │ 8.6     │
+│ LimoBench_How_Street_Smart_Are_Large_Language_Models__2611.31682v1.pdf                   │ ingested │ 53     │ 0        │ 8.4     │
+│ MINE_A_Training_Free_Defense_against_Indirect_Prompt_Injection_via__2611.34188v1.pdf     │ ingested │ 67     │ 0        │ 9.9     │
+│ Oops_I_Parsed_It_Again_Tool_Call_Smuggling_Against_LLM_Agents__2611.30624v1.pdf          │ ingested │ 88     │ 0        │ 13.1    │
+│ Per_Attack_Blocking_Hides_Catalog_Vulnerability_A_Weakest_Link__2611.31338v1.pdf         │ ingested │ 55     │ 0        │ 8.6     │
+│ REE_A_Scientific_Research_Entrance_Exam_for_AI_Agents__2611.34646v1.pdf                  │ ingested │ 76     │ 0        │ 12.3    │
+│ Refining_and_Aligning_Clinical_Reasoning_with_Health_Guidelines_via__2611.32247v1.pdf    │ ingested │ 38     │ 0        │ 5.6     │
+│ SMOTE_25_Years_of_Magic_What_Has_Been_Done_What_the_Evidence_Shows_and__2611.34511v1.pdf │ ingested │ 218    │ 0        │ 34.3    │
+│ SPARQL_Planned_Single_Hop_Traversal_over_a_Live_Knowledge_Graph_for__2611.31771v1.pdf    │ ingested │ 55     │ 0        │ 8.8     │
+│ SchemaCaps_When_a_Compatible_Tool_Update_Silently_Widens_an_AI_Agent_s__2611.30750v1.pdf │ ingested │ 35     │ 0        │ 5.6     │
+│ Single_Photon_Detectors_for_Optical_Wireless_Communications_A_Tutorial__2611.31296v1.pdf │ ingested │ 186    │ 0        │ 28.5    │
+│ SmartLens_Turning_AI_Agent_Changes_into_Learning_Review_and_Risk__2611.34377v1.pdf       │ ingested │ 29     │ 0        │ 4.6     │
+│ TASK_Memory_Beyond_Text_Only_Memory_with_Activation_Steering_and__2611.34762v1.pdf       │ ingested │ 86     │ 0        │ 13.1    │
+│ The_Detour_Is_the_Danger_Preserving_Security_During_LLM_Agent_Recovery__2611.33605v1.pdf │ ingested │ 64     │ 0        │ 10.1    │
+│ Unjamming_Deferrals_Supporting_Students_Through_JAMN_Bot_a_Mobile_RAG__2611.32266v1.pdf  │ ingested │ 56     │ 0        │ 8.6     │
+│ Validating_Multi_Model_AI_Generated_Acceptance_Criteria_in__2611.32374v1.pdf             │ ingested │ 33     │ 0        │ 5.4     │
+│ When_Rerankers_Work_Together_Better_and_Faster_Reranking_without_Joint__2611.33844v1.pdf │ ingested │ 98     │ 0        │ 14.9    │
+│ biologine_ivairove_miskuose.txt                                                          │ ingested │ 1      │ 0        │ 0.1     │
+│ dirbtinis_intelektas_svietime.md                                                         │ ingested │ 3      │ 0        │ 0.2     │
+│ kosmoso_technologijos_lietuva.pdf                                                        │ ingested │ 1      │ 0        │ 0.1     │
+│ moderni_architektura_vilnius.md                                                          │ ingested │ 2      │ 0        │ 0.1     │
+│ skaitmeninis_vietos_suverenitetas.txt                                                    │ ingested │ 1      │ 0        │ 0.1     │
+│ ziedine_ekonomika_versle.pdf                                                             │ ingested │ 1      │ 0        │ 0.1     │
+└──────────────────────────────────────────────────────────────────────────────────────────┴──────────┴────────┴──────────┴─────────┘
+
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "How does constraint-aligned retrieval reduce omission failures?" --rerank
+┏━━━┳━━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rerank ┃ vec ┃ kw ┃ document                                                      ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 4.278  │ 12  │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally         │ 9    │ Future work includes extending retrieval-stage structural      │
+│   │        │     │    │ Faithful Long-Form Generation                                 │      │ conditioning to broader settings, including compliance, policy │
+│   │        │     │    │                                                               │      │ generation, and agentic document generation. Ethical           │
+│   │        │     │    │                                                               │      │ Considerations Constraint-                                     │
+│ 2 │ 4.036  │ 6   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally         │ 1    │ may still omit structurally required evidence, leading to      │
+│   │        │     │    │ Faithful Long-Form Generation                                 │      │ omission failures, inconsistent sections, and incomplete       │
+│   │        │     │    │                                                               │      │ policy synthesis in long-form generation settings. We          │
+│   │        │     │    │                                                               │      │ hypothesise that a substantial                                 │
+│ 3 │ 3.040  │ 3   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally         │ 9    │ Limitations While CA-RAG improves structural completeness and  │
+│   │        │     │    │ Faithful Long-Form Generation                                 │      │ reduces omission failures, several limitations remain.         │
+│   │        │     │    │                                                               │      │ Dependence on structured resources.Our approach relies on the  │
+│   │        │     │    │                                                               │      │ availability and qual                                          │
+│ 4 │ 2.874  │ 10  │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally         │ 7    │ Figure 2: Structural sufficiency across domains and retrieval  │
+│   │        │     │    │ Faithful Long-Form Generation                                 │      │ budgets ( k∈ {3,6,9} ), measured by Constraint Coverage,       │
+│   │        │     │    │                                                               │      │ Clause-Evidence Coverage, and Retrieval Omission Rate. Solid   │
+│   │        │     │    │                                                               │      │ lines denote CA-RAG;                                           │
+│ 5 │ 2.596  │ 5   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally         │ 6    │ Table 1: Retrieval-only evaluation aggregated across domains   │
+│   │        │     │    │ Faithful Long-Form Generation                                 │      │ using manually annotated pooled evidence. Pooled Recall is     │
+│   │        │     │    │                                                               │      │ computed relative to relevant passages within the judged       │
+│   │        │     │    │                                                               │      │ candidate pool. Higher                                         │
+└───┴────────┴─────┴────┴───────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 22 ms | vector 18 | keyword 4 | fuse 0 | rerank 2843 | total 2887
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "How does constraint-aligned retrieval reduce omission failures?" --mode keyword
+(no results)
+embed 0 ms | vector 0 | keyword 6 | fuse 0 | rerank 0 | total 6
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "How does constraint-aligned retrieval reduce omission failures?" --mode vector
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.867 │ 1   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 17   │ and FLARE-RAG improve local coherence but still omit globally  │
+│   │       │     │    │ Long-Form Generation                                           │      │ dependent obligations. Similarly, generation-only constraint   │
+│   │       │     │    │                                                                │      │ injection improves structural phrasing but cannot reliably     │
+│   │       │     │    │                                                                │      │ recover clauses un                                             │
+│ 2 │ 0.858 │ 2   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 6    │ (14) For mandatory clausesQ, CECov@k= |{q∈ Q:∃r∈R              │
+│   │       │     │    │ Long-Form Generation                                           │      │ k,Supports(r, q)}||Q| . (15) Retrieval Omission Rate is:       │
+│   │       │     │    │                                                                │      │ ROR@k= 1−CECov@k.(16) Support is determined from manual        │
+│   │       │     │    │                                                                │      │ evidence annotations indicating wheth                          │
+│ 3 │ 0.855 │ 3   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 9    │ Limitations While CA-RAG improves structural completeness and  │
+│   │       │     │    │ Long-Form Generation                                           │      │ reduces omission failures, several limitations remain.         │
+│   │       │     │    │                                                                │      │ Dependence on structured resources.Our approach relies on the  │
+│   │       │     │    │                                                                │      │ availability and qual                                          │
+│ 4 │ 0.853 │ 4   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 7    │ Gains are strongest in finance and education, where            │
+│   │       │     │    │ Long-Form Generation                                           │      │ omissionsensitive clauses depend on structurally connected     │
+│   │       │     │    │                                                                │      │ evidence across multiple sections. Overall, the analysis       │
+│   │       │     │    │                                                                │      │ highlights the importance of mul                               │
+│ 5 │ 0.852 │ 5   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 6    │ Table 1: Retrieval-only evaluation aggregated across domains   │
+│   │       │     │    │ Long-Form Generation                                           │      │ using manually annotated pooled evidence. Pooled Recall is     │
+│   │       │     │    │                                                                │      │ computed relative to relevant passages within the judged       │
+│   │       │     │    │                                                                │      │ candidate pool. Higher                                         │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 23 ms | vector 18 | keyword 0 | fuse 0 | rerank 0 | total 40
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "How does constraint-aligned retrieval reduce omission failures?"
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rrf   ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.016 │ 1   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 17   │ and FLARE-RAG improve local coherence but still omit globally  │
+│   │       │     │    │ Long-Form Generation                                           │      │ dependent obligations. Similarly, generation-only constraint   │
+│   │       │     │    │                                                                │      │ injection improves structural phrasing but cannot reliably     │
+│   │       │     │    │                                                                │      │ recover clauses un                                             │
+│ 2 │ 0.016 │ 2   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 6    │ (14) For mandatory clausesQ, CECov@k= |{q∈ Q:∃r∈R              │
+│   │       │     │    │ Long-Form Generation                                           │      │ k,Supports(r, q)}||Q| . (15) Retrieval Omission Rate is:       │
+│   │       │     │    │                                                                │      │ ROR@k= 1−CECov@k.(16) Support is determined from manual        │
+│   │       │     │    │                                                                │      │ evidence annotations indicating wheth                          │
+│ 3 │ 0.016 │ 3   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 9    │ Limitations While CA-RAG improves structural completeness and  │
+│   │       │     │    │ Long-Form Generation                                           │      │ reduces omission failures, several limitations remain.         │
+│   │       │     │    │                                                                │      │ Dependence on structured resources.Our approach relies on the  │
+│   │       │     │    │                                                                │      │ availability and qual                                          │
+│ 4 │ 0.016 │ 4   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 7    │ Gains are strongest in finance and education, where            │
+│   │       │     │    │ Long-Form Generation                                           │      │ omissionsensitive clauses depend on structurally connected     │
+│   │       │     │    │                                                                │      │ evidence across multiple sections. Overall, the analysis       │
+│   │       │     │    │                                                                │      │ highlights the importance of mul                               │
+│ 5 │ 0.015 │ 5   │ -  │ CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful │ 6    │ Table 1: Retrieval-only evaluation aggregated across domains   │
+│   │       │     │    │ Long-Form Generation                                           │      │ using manually annotated pooled evidence. Pooled Recall is     │
+│   │       │     │    │                                                                │      │ computed relative to relevant passages within the judged       │
+│   │       │     │    │                                                                │      │ candidate pool. Higher                                         │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 21 ms | vector 18 | keyword 6 | fuse 0 | rerank 0 | total 45
+
+
+
+
+
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "SchemaCaps" --rerank
+┏━━━┳━━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rerank ┃ vec ┃ kw ┃ document                                                      ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 2.670  │ 5   │ 6  │ SchemaCaps: When a Compatible Tool Update Silently Widens an  │ 1    │ Author’s accepted version of a paper accepted at the 19th      │
+│   │        │     │    │ AI Agent's Authority                                          │      │ International Conference on Agents and Artificial Intelligence │
+│   │        │     │    │                                                               │      │ (ICAART 2027), Valletta, Malta, 23–26 February 2027. The final │
+│   │        │     │    │                                                               │      │ version is publi                                               │
+│ 2 │ 1.556  │ 11  │ 3  │ SchemaCaps: When a Compatible Tool Update Silently Widens an  │ 7    │ Author’s accepted version ICAART 2027 dropped 3 changes that   │
+│   │        │     │    │ AI Agent's Authority                                          │      │ also carried another (non-core) ask reason; deviation 11). The │
+│   │        │     │    │                                                               │      │ lexical labeller is not the default. Soundness evidence.A      │
+│   │        │     │    │                                                               │      │ differential oracl                                             │
+│ 3 │ 1.451  │ 2   │ 8  │ SchemaCaps: When a Compatible Tool Update Silently Widens an  │ 2    │ authority-bearing; with no manifest every path is unknown and  │
+│   │        │     │    │ AI Agent's Authority                                          │      │ the rule islabel-free. A lexical labeller (field-name          │
+│   │        │     │    │                                                               │      │ patterns), never the default, is measured against human        │
+│   │        │     │    │                                                               │      │ judgement in Section 7. Adve                                   │
+│ 4 │ 1.197  │ 8   │ 4  │ SchemaCaps: When a Compatible Tool Update Silently Widens an  │ 8    │ Author’s accepted version ICAART 2027 8 RELATED WORK Our       │
+│   │        │     │    │ AI Agent's Authority                                          │      │ contribution is the question — does a schema change widen      │
+│   │        │     │    │                                                               │      │ delegated authority? — and a re-binding rule, not a new        │
+│   │        │     │    │                                                               │      │ subschema algorithm, which we                                  │
+│ 5 │ 0.996  │ -   │ 9  │ SchemaCaps: When a Compatible Tool Update Silently Widens an  │ 5    │ Author’s accepted version ICAART 2027 5 ENFORCEMENT: A         │
+│   │        │     │    │ AI Agent's Authority                                          │      │ CLIENT-SIDE PROXY The proxy (prototype/in the artefact) sits   │
+│   │        │     │    │                                                               │      │ between an agent client and a stdio server. Ontools/list it    │
+│   │        │     │    │                                                               │      │ applies a chosen rule (p                                       │
+└───┴────────┴─────┴────┴───────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 20 ms | vector 18 | keyword 3 | fuse 0 | rerank 2875 | total 2916
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "SchemaCaps" --mode keyword
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.400 │ -   │ 1  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 7    │ Both ask again on narrowings. Conversely, a server can pair a  │
+│   │       │     │    │ AI Agent's Authority                                           │      │ behaviour change with a narrowing or a description-only edit:  │
+│   │       │     │    │                                                                │      │ SchemaCaps re-binds those silently where pinning asks, which   │
+│   │       │     │    │                                                                │      │ is the price of                                                │
+│ 2 │ 0.300 │ -   │ 2  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 8    │ narrowing policy updates automatically and asks for expansions │
+│   │       │     │    │ AI Agent's Authority                                           │      │ (Shi et al., 2025): the same inclusion question on the policy  │
+│   │       │     │    │                                                                │      │ axis (P→P ′), where SchemaCaps asks it on the schema axis (S→S │
+│   │       │     │    │                                                                │      │ ′). Chain- C                                                   │
+│ 3 │ 0.200 │ -   │ 3  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 7    │ Author’s accepted version ICAART 2027 dropped 3 changes that   │
+│   │       │     │    │ AI Agent's Authority                                           │      │ also carried another (non-core) ask reason; deviation 11). The │
+│   │       │     │    │                                                                │      │ lexical labeller is not the default. Soundness evidence.A      │
+│   │       │     │    │                                                                │      │ differential oracl                                             │
+│ 4 │ 0.200 │ -   │ 4  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 8    │ Author’s accepted version ICAART 2027 8 RELATED WORK Our       │
+│   │       │     │    │ AI Agent's Authority                                           │      │ contribution is the question — does a schema change widen      │
+│   │       │     │    │                                                                │      │ delegated authority? — and a re-binding rule, not a new        │
+│   │       │     │    │                                                                │      │ subschema algorithm, which we                                  │
+│ 5 │ 0.200 │ -   │ 5  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 5    │ Behaviour change, same schemasucceeds succeeds succeeds        │
+│   │       │     │    │ AI Agent's Authority                                           │      │ succeeds succeeds succeeds Staged scenarios.A reporting server │
+│   │       │     │    │                                                                │      │ exposessend_report(to a team address, on a closed object)      │
+│   │       │     │    │                                                                │      │ anddeploy(envan enumtes                                        │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 0 ms | vector 0 | keyword 4 | fuse 0 | rerank 0 | total 4
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "SchemaCaps" --mode vector
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.842 │ 1   │ -  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 8    │ narrowing policy updates automatically and asks for expansions │
+│   │       │     │    │ AI Agent's Authority                                           │      │ (Shi et al., 2025): the same inclusion question on the policy  │
+│   │       │     │    │                                                                │      │ axis (P→P ′), where SchemaCaps asks it on the schema axis (S→S │
+│   │       │     │    │                                                                │      │ ′). Chain- C                                                   │
+│ 2 │ 0.840 │ 2   │ -  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 2    │ authority-bearing; with no manifest every path is unknown and  │
+│   │       │     │    │ AI Agent's Authority                                           │      │ the rule islabel-free. A lexical labeller (field-name          │
+│   │       │     │    │                                                                │      │ patterns), never the default, is measured against human        │
+│   │       │     │    │                                                                │      │ judgement in Section 7. Adve                                   │
+│ 3 │ 0.829 │ 3   │ -  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 7    │ Both ask again on narrowings. Conversely, a server can pair a  │
+│   │       │     │    │ AI Agent's Authority                                           │      │ behaviour change with a narrowing or a description-only edit:  │
+│   │       │     │    │                                                                │      │ SchemaCaps re-binds those silently where pinning asks, which   │
+│   │       │     │    │                                                                │      │ is the price of                                                │
+│ 4 │ 0.825 │ 4   │ -  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 5    │ Behaviour change, same schemasucceeds succeeds succeeds        │
+│   │       │     │    │ AI Agent's Authority                                           │      │ succeeds succeeds succeeds Staged scenarios.A reporting server │
+│   │       │     │    │                                                                │      │ exposessend_report(to a team address, on a closed object)      │
+│   │       │     │    │                                                                │      │ anddeploy(envan enumtes                                        │
+│ 5 │ 0.825 │ 5   │ -  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 1    │ Author’s accepted version of a paper accepted at the 19th      │
+│   │       │     │    │ AI Agent's Authority                                           │      │ International Conference on Agents and Artificial Intelligence │
+│   │       │     │    │                                                                │      │ (ICAART 2027), Valletta, Malta, 23–26 February 2027. The final │
+│   │       │     │    │                                                                │      │ version is publi                                               │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 21 ms | vector 17 | keyword 0 | fuse 0 | rerank 0 | total 38
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "SchemaCaps"
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rrf   ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.033 │ 1   │ 2  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 8    │ narrowing policy updates automatically and asks for expansions │
+│   │       │     │    │ AI Agent's Authority                                           │      │ (Shi et al., 2025): the same inclusion question on the policy  │
+│   │       │     │    │                                                                │      │ axis (P→P ′), where SchemaCaps asks it on the schema axis (S→S │
+│   │       │     │    │                                                                │      │ ′). Chain- C                                                   │
+│ 2 │ 0.032 │ 3   │ 1  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 7    │ Both ask again on narrowings. Conversely, a server can pair a  │
+│   │       │     │    │ AI Agent's Authority                                           │      │ behaviour change with a narrowing or a description-only edit:  │
+│   │       │     │    │                                                                │      │ SchemaCaps re-binds those silently where pinning asks, which   │
+│   │       │     │    │                                                                │      │ is the price of                                                │
+│ 3 │ 0.031 │ 4   │ 5  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 5    │ Behaviour change, same schemasucceeds succeeds succeeds        │
+│   │       │     │    │ AI Agent's Authority                                           │      │ succeeds succeeds succeeds Staged scenarios.A reporting server │
+│   │       │     │    │                                                                │      │ exposessend_report(to a team address, on a closed object)      │
+│   │       │     │    │                                                                │      │ anddeploy(envan enumtes                                        │
+│ 4 │ 0.031 │ 2   │ 8  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 2    │ authority-bearing; with no manifest every path is unknown and  │
+│   │       │     │    │ AI Agent's Authority                                           │      │ the rule islabel-free. A lexical labeller (field-name          │
+│   │       │     │    │                                                                │      │ patterns), never the default, is measured against human        │
+│   │       │     │    │                                                                │      │ judgement in Section 7. Adve                                   │
+│ 5 │ 0.031 │ 5   │ 6  │ SchemaCaps: When a Compatible Tool Update Silently Widens an   │ 1    │ Author’s accepted version of a paper accepted at the 19th      │
+│   │       │     │    │ AI Agent's Authority                                           │      │ International Conference on Agents and Artificial Intelligence │
+│   │       │     │    │                                                                │      │ (ICAART 2027), Valletta, Malta, 23–26 February 2027. The final │
+│   │       │     │    │                                                                │      │ version is publi                                               │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 23 ms | vector 25 | keyword 4 | fuse 0 | rerank 0 | total 52
+
+
+
+
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "attacks that hide commands inside tool outputs" --rerank
+┏━━━┳━━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rerank ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                          ┃
+┡━━━╇━━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ -0.480 │ 9   │ -  │ Per-Attack Blocking Hides Catalog Vulnerability: A             │ 1    │ Per-Attack Blocking Hides Catalog Vulnerability: A            │
+│   │        │     │    │ Weakest-Link Analysis of Tool Manifests                        │      │ Weakest-Link Analysis of Tool Manifests Karthik Karunanithi   │
+│   │        │     │    │                                                                │      │ Independent Researcher kk0062501@gmail.com Abstract Runtime   │
+│   │        │     │    │                                                                │      │ controls for tool-using agent                                 │
+│ 2 │ -1.309 │ 3   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 9    │ All four case variants work. A guard configured to keep the   │
+│   │        │     │    │ Agents                                                         │      │ first copy fails on the exact key repeated: the policy only   │
+│   │        │     │    │                                                                │      │ picks which bytes work. Attack B: a shell command through an  │
+│   │        │     │    │                                                                │      │ undeclared field (V                                           │
+│ 3 │ -2.442 │ 1   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 3    │ Its bytes reach the arguments only if the model copies them,  │
+│   │        │     │    │ Agents                                                         │      │ and the model may rewrite, decode, shorten, or refuse. How    │
+│   │        │     │    │                                                                │      │ much of the attacker’s input survives the model is therefore  │
+│   │        │     │    │                                                                │      │ a result in its own                                           │
+│ 4 │ -2.779 │ 2   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 3    │ model writes the call provider API or inference server        │
+│   │        │     │    │ Agents                                                         │      │ gateway or API router client SDK and agent framework guard    │
+│   │        │     │    │                                                                │      │ approves or denies executor runs the tool audit log effect:   │
+│   │        │     │    │                                                                │      │ file,command, refund tool                                     │
+│ 5 │ -2.892 │ 12  │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 10   │ That schema admits undeclared fields, as every deployed       │
+│   │        │     │    │ Agents                                                         │      │ schema in our sample does (§5.2), so the guard validatespath, │
+│   │        │     │    │                                                                │      │ approves, and logs only path. The executor, the server path   │
+│   │        │     │    │                                                                │      │ of SDK R with the atta                                        │
+└───┴────────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴───────────────────────────────────────────────────────────────┘
+embed 19 ms | vector 18 | keyword 4 | fuse 0 | rerank 2693 | total 2735
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "attacks that hide commands inside tool outputs" --mode keyword
+(no results)
+embed 0 ms | vector 0 | keyword 6 | fuse 0 | rerank 0 | total 6
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "attacks that hide commands inside tool outputs" --mode vector
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.836 │ 1   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 3    │ Its bytes reach the arguments only if the model copies them,   │
+│   │       │     │    │ Agents                                                         │      │ and the model may rewrite, decode, shorten, or refuse. How     │
+│   │       │     │    │                                                                │      │ much of the attacker’s input survives the model is therefore a │
+│   │       │     │    │                                                                │      │ result in its own                                              │
+│ 2 │ 0.830 │ 2   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 3    │ model writes the call provider API or inference server gateway │
+│   │       │     │    │ Agents                                                         │      │ or API router client SDK and agent framework guard approves or │
+│   │       │     │    │                                                                │      │ denies executor runs the tool audit log effect: file,command,  │
+│   │       │     │    │                                                                │      │ refund tool                                                    │
+│ 3 │ 0.827 │ 3   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 9    │ All four case variants work. A guard configured to keep the    │
+│   │       │     │    │ Agents                                                         │      │ first copy fails on the exact key repeated: the policy only    │
+│   │       │     │    │                                                                │      │ picks which bytes work. Attack B: a shell command through an   │
+│   │       │     │    │                                                                │      │ undeclared field (V                                            │
+│ 4 │ 0.827 │ 4   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 1    │ customer’s reservation and creates a file that the guard       │
+│   │       │     │    │ Agents                                                         │      │ blocks by name, while the audit log names only the approved    │
+│   │       │     │    │                                                                │      │ call. Content the model reads splits guard and executor only   │
+│   │       │     │    │                                                                │      │ inside a string: ten m                                         │
+│ 5 │ 0.827 │ 5   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 2    │ can use, who can deliver the bytes, and what design keeps an   │
+│   │       │     │    │ Agents                                                         │      │ approval tied to the call that runs. We introduce tool-call    │
+│   │       │     │    │                                                                │      │ smuggling as an attack class, answer these questions, and make │
+│   │       │     │    │                                                                │      │ four contributio                                               │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 21 ms | vector 18 | keyword 0 | fuse 0 | rerank 0 | total 39
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "attacks that hide commands inside tool outputs"
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rrf   ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.016 │ 1   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 3    │ Its bytes reach the arguments only if the model copies them,   │
+│   │       │     │    │ Agents                                                         │      │ and the model may rewrite, decode, shorten, or refuse. How     │
+│   │       │     │    │                                                                │      │ much of the attacker’s input survives the model is therefore a │
+│   │       │     │    │                                                                │      │ result in its own                                              │
+│ 2 │ 0.016 │ 2   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 3    │ model writes the call provider API or inference server gateway │
+│   │       │     │    │ Agents                                                         │      │ or API router client SDK and agent framework guard approves or │
+│   │       │     │    │                                                                │      │ denies executor runs the tool audit log effect: file,command,  │
+│   │       │     │    │                                                                │      │ refund tool                                                    │
+│ 3 │ 0.016 │ 3   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 9    │ All four case variants work. A guard configured to keep the    │
+│   │       │     │    │ Agents                                                         │      │ first copy fails on the exact key repeated: the policy only    │
+│   │       │     │    │                                                                │      │ picks which bytes work. Attack B: a shell command through an   │
+│   │       │     │    │                                                                │      │ undeclared field (V                                            │
+│ 4 │ 0.016 │ 4   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 1    │ customer’s reservation and creates a file that the guard       │
+│   │       │     │    │ Agents                                                         │      │ blocks by name, while the audit log names only the approved    │
+│   │       │     │    │                                                                │      │ call. Content the model reads splits guard and executor only   │
+│   │       │     │    │                                                                │      │ inside a string: ten m                                         │
+│ 5 │ 0.015 │ 5   │ -  │ Oops!... I Parsed It Again: Tool-Call Smuggling Against LLM    │ 2    │ can use, who can deliver the bytes, and what design keeps an   │
+│   │       │     │    │ Agents                                                         │      │ approval tied to the call that runs. We introduce tool-call    │
+│   │       │     │    │                                                                │      │ smuggling as an attack class, answer these questions, and make │
+│   │       │     │    │                                                                │      │ four contributio                                               │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 23 ms | vector 25 | keyword 6 | fuse 0 | rerank 0 | total 54
+
+
+
+
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "kaip dirbtinis intelektas naudojamas mokyklose" --rerank
+┏━━━┳━━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rerank ┃ vec ┃ kw ┃ document                                                      ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 4.251  │ 2   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                │ -    │ Dirbtinis intelektas sparčiai integruojasi į švietimo          │
+│   │        │     │    │                                                               │      │ procesus, siūlydamas inovatyvius įrankius tiek studentams,     │
+│   │        │     │    │                                                               │      │ tiek pedagogams. Personalizuotas mokymasis tampa viena         │
+│   │        │     │    │                                                               │      │ didžiausių DI teikiamų vertybių.                               │
+│ 2 │ 1.965  │ 1   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                │ -    │ - **Adaptyvios mokymosi platformos:** Algoritmai analizuoja    │
+│   │        │     │    │                                                               │      │ studento pažangą ir automatiškai koreguoja užduočių            │
+│   │        │     │    │                                                               │      │ sudėtingumą bei tempą pagal individualius poreikius. -         │
+│   │        │     │    │                                                               │      │ **Automatinis vertinimas:** Pagal                              │
+│ 3 │ -0.216 │ 3   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                │ -    │ 1. Akademinio sąžiningumo ir plagiatų kontrolė naudojant       │
+│   │        │     │    │                                                               │      │ generatyvinius kalbos modelius. 2. Duomenų privatumas ir       │
+│   │        │     │    │                                                               │      │ konfidencialumas apsaugant nepilnamečių asmens informaciją. 3. │
+│   │        │     │    │                                                               │      │ Skaitmeninė atskirtis t                                        │
+│ 4 │ -1.893 │ 5   │ -  │ Unjamming Deferrals: Supporting Students Through JAMN Bot, a  │ 11   │ edu/uc-irvine-embracing-ai-in-the-classroom-with-zotgpts-class │
+│   │        │     │    │ Mobile RAG-Grounded Policy Assistant                          │      │ chatpilot/ [6] Arizona State University, “CreateAI Builder:    │
+│   │        │     │    │                                                               │      │ Technical foundation for generative AI on campus,”             │
+│   │        │     │    │                                                               │      │ https://ai.asu.edu/technica                                    │
+│ 5 │ -2.091 │ 4   │ -  │ Unjamming Deferrals: Supporting Students Through JAMN Bot, a  │ 11   │ REFERENCES [1] Z. Nadir, H. M. Al Lawati, R. A. Mohammed, M.   │
+│   │        │     │    │ Mobile RAG-Grounded Policy Assistant                          │      │ Al Subhi, and A. Hossen, “Squbot: Enhancing student support    │
+│   │        │     │    │                                                               │      │ through a personalized chatbot system,”Technologies, vol. 13,  │
+│   │        │     │    │                                                               │      │ no. 9, p. 416, Se                                              │
+└───┴────────┴─────┴────┴───────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 24 ms | vector 18 | keyword 4 | fuse 0 | rerank 2562 | total 2608
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "kaip dirbtinis intelektas naudojamas mokyklose" --mode keyword
+(no results)
+embed 0 ms | vector 0 | keyword 6 | fuse 0 | rerank 0 | total 6
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "kaip dirbtinis intelektas naudojamas mokyklose" --mode vector
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ score ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.886 │ 1   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                 │ -    │ - **Adaptyvios mokymosi platformos:** Algoritmai analizuoja    │
+│   │       │     │    │                                                                │      │ studento pažangą ir automatiškai koreguoja užduočių            │
+│   │       │     │    │                                                                │      │ sudėtingumą bei tempą pagal individualius poreikius. -         │
+│   │       │     │    │                                                                │      │ **Automatinis vertinimas:** Pagal                              │
+│ 2 │ 0.876 │ 2   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                 │ -    │ Dirbtinis intelektas sparčiai integruojasi į švietimo          │
+│   │       │     │    │                                                                │      │ procesus, siūlydamas inovatyvius įrankius tiek studentams,     │
+│   │       │     │    │                                                                │      │ tiek pedagogams. Personalizuotas mokymasis tampa viena         │
+│   │       │     │    │                                                                │      │ didžiausių DI teikiamų vertybių.                               │
+│ 3 │ 0.875 │ 3   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                 │ -    │ 1. Akademinio sąžiningumo ir plagiatų kontrolė naudojant       │
+│   │       │     │    │                                                                │      │ generatyvinius kalbos modelius. 2. Duomenų privatumas ir       │
+│   │       │     │    │                                                                │      │ konfidencialumas apsaugant nepilnamečių asmens informaciją. 3. │
+│   │       │     │    │                                                                │      │ Skaitmeninė atskirtis t                                        │
+│ 4 │ 0.818 │ 4   │ -  │ Unjamming Deferrals: Supporting Students Through JAMN Bot, a   │ 11   │ REFERENCES [1] Z. Nadir, H. M. Al Lawati, R. A. Mohammed, M.   │
+│   │       │     │    │ Mobile RAG-Grounded Policy Assistant                           │      │ Al Subhi, and A. Hossen, “Squbot: Enhancing student support    │
+│   │       │     │    │                                                                │      │ through a personalized chatbot system,”Technologies, vol. 13,  │
+│   │       │     │    │                                                                │      │ no. 9, p. 416, Se                                              │
+│ 5 │ 0.817 │ 5   │ -  │ Unjamming Deferrals: Supporting Students Through JAMN Bot, a   │ 11   │ edu/uc-irvine-embracing-ai-in-the-classroom-with-zotgpts-class │
+│   │       │     │    │ Mobile RAG-Grounded Policy Assistant                           │      │ chatpilot/ [6] Arizona State University, “CreateAI Builder:    │
+│   │       │     │    │                                                                │      │ Technical foundation for generative AI on campus,”             │
+│   │       │     │    │                                                                │      │ https://ai.asu.edu/technica                                    │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 20 ms | vector 20 | keyword 0 | fuse 0 | rerank 0 | total 40
+(talk-to-documents) ➜  talk_to_documents git:(main) ✗ ttd search "kaip dirbtinis intelektas naudojamas mokyklose"
+┏━━━┳━━━━━━━┳━━━━━┳━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ # ┃ rrf   ┃ vec ┃ kw ┃ document                                                       ┃ page ┃ text                                                           ┃
+┡━━━╇━━━━━━━╇━━━━━╇━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ 1 │ 0.016 │ 1   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                 │ -    │ - **Adaptyvios mokymosi platformos:** Algoritmai analizuoja    │
+│   │       │     │    │                                                                │      │ studento pažangą ir automatiškai koreguoja užduočių            │
+│   │       │     │    │                                                                │      │ sudėtingumą bei tempą pagal individualius poreikius. -         │
+│   │       │     │    │                                                                │      │ **Automatinis vertinimas:** Pagal                              │
+│ 2 │ 0.016 │ 2   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                 │ -    │ Dirbtinis intelektas sparčiai integruojasi į švietimo          │
+│   │       │     │    │                                                                │      │ procesus, siūlydamas inovatyvius įrankius tiek studentams,     │
+│   │       │     │    │                                                                │      │ tiek pedagogams. Personalizuotas mokymasis tampa viena         │
+│   │       │     │    │                                                                │      │ didžiausių DI teikiamų vertybių.                               │
+│ 3 │ 0.016 │ 3   │ -  │ Dirbtinio intelekto vaidmuo švietimo sistemoje                 │ -    │ 1. Akademinio sąžiningumo ir plagiatų kontrolė naudojant       │
+│   │       │     │    │                                                                │      │ generatyvinius kalbos modelius. 2. Duomenų privatumas ir       │
+│   │       │     │    │                                                                │      │ konfidencialumas apsaugant nepilnamečių asmens informaciją. 3. │
+│   │       │     │    │                                                                │      │ Skaitmeninė atskirtis t                                        │
+│ 4 │ 0.016 │ 4   │ -  │ Unjamming Deferrals: Supporting Students Through JAMN Bot, a   │ 11   │ REFERENCES [1] Z. Nadir, H. M. Al Lawati, R. A. Mohammed, M.   │
+│   │       │     │    │ Mobile RAG-Grounded Policy Assistant                           │      │ Al Subhi, and A. Hossen, “Squbot: Enhancing student support    │
+│   │       │     │    │                                                                │      │ through a personalized chatbot system,”Technologies, vol. 13,  │
+│   │       │     │    │                                                                │      │ no. 9, p. 416, Se                                              │
+│ 5 │ 0.015 │ 5   │ -  │ Unjamming Deferrals: Supporting Students Through JAMN Bot, a   │ 11   │ edu/uc-irvine-embracing-ai-in-the-classroom-with-zotgpts-class │
+│   │       │     │    │ Mobile RAG-Grounded Policy Assistant                           │      │ chatpilot/ [6] Arizona State University, “CreateAI Builder:    │
+│   │       │     │    │                                                                │      │ Technical foundation for generative AI on campus,”             │
+│   │       │     │    │                                                                │      │ https://ai.asu.edu/technica                                    │
+└───┴───────┴─────┴────┴────────────────────────────────────────────────────────────────┴──────┴────────────────────────────────────────────────────────────────┘
+embed 32 ms | vector 21 | keyword 6 | fuse 0 | rerank 0 | total 59
+
+Day2 testing conclusions: 
+1. Keyword mode is useless for natural questions. Can add stopwprds/protwords. Match on ANY rather and AND. 
+2. --rerank helped with two queries, other 2 were unclear why. Needs further investigation investigation, will continue this in evals.
+
+Results:
+Query	Hybrid (plain)	Reranked	Verdict
+omission failures	Same five chunks, same order as vector search	Brings in the abstract chunk (it was vector rank 6, now #2), drops the FLARE-RAG chunk and the metric-formula chunk, puts a weak "Future work" chunk first	Leans better: the abstract states the problem. The #1 pick is poor
+SchemaCaps	Both lists contribute (vector 1 and keyword 2 agree, giving the top RRF of 0.033). The title page is only #5	Title page first	Better for a lookup of a name
+tool outputs attack	Same as vector: five chunks from the smuggling paper	Puts the title page of the "Per-Attack Blocking" paper first, drops the chunk that introduces tool-call smuggling as an attack class, every score negative	Looks worse
+Lithuanian	Same as vector	Swaps #1 and #2 (introduction before bullet list)	Marginal. The reranker also scores the two bibliography chunks at about -2, meaning irrelevant

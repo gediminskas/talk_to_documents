@@ -1,13 +1,14 @@
 # talk_to_documents
 
+[![CI](https://github.com/YOUR_GITHUB_USER/talk_to_documents/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USER/talk_to_documents/actions/workflows/ci.yml)
+
 Ask questions about your own documents. `talk_to_documents` ingests PDF, Markdown and text
 files (English and Lithuanian), stores them in Postgres with pgvector, and searches them with
 semantic (vector) search, keyword search, or both fused together, with optional reranking and
 optional LLM-written context for every chunk.
 
-The long-term goal is an MCP server and a small LangGraph agent on top of this retrieval
-core, so that any MCP client (Claude Desktop, Cursor) can query your knowledge base with cited
-answers. **This is a work in progress.** See [Status](#status) for what exists today.
+On top of this retrieval core sit an MCP server, a small LangGraph agent with cited, checked
+answers, and a web page. **This is a work in progress.** See [Status](#status) for what exists today.
 
 ## Status
 
@@ -21,15 +22,45 @@ answers. **This is a work in progress.** See [Status](#status) for what exists t
 | LLM client for any OpenAI-compatible endpoint (cloud or local) | working |
 | Tests: unit, integration (real Postgres), model checks, real-LLM checks | working |
 | Evaluation harness (retrieval metrics, answer generation, LLM judge, report) | code written and unit-tested; **not yet run on the real corpus** |
-| MCP server | planned |
-| LangGraph agent with citation verification | planned |
-| Web UI (chat, upload, save conversation) | planned |
+| MCP server (search, read, list, save note; wrapped untrusted text; contract tests) | working in tests; **not yet demonstrated in Claude Desktop** |
+| LangGraph agent: route, rewrite, retrieve, answer with citations, verify, retry once (`ttd ask`, `ttd chat`, MCP `ask_knowledge`) | working in tests with scripted models; **not yet run against the real LLM and corpus** |
+| Query log with latency and cost (`ttd stats`), optional LangSmith tracing | working (tracing checked against a local stand-in, not yet against LangSmith) |
+| Saving a chat as an indexed summary (`/save` in `ttd chat`) | working in tests |
+| Web UI (Streamlit: upload, cited chat, filters, delete, save conversation) | working in tests and in a real browser against a fake model server; **not yet used with the real LLM and models** |
+| Demo mode (read-only page, per-session and daily limits) | working in tests; limits are cost protection, not security |
+| Docker (`make app`) and GitHub Actions CI | written and checked statically; **never built or run yet** |
+| Terraform for one Oracle Cloud Arm VM, Caddy for HTTPS (`infra/terraform`) | formatted and validated with OpenTofu and the OCI provider; **never applied** |
 
 No evaluation results are published yet. The harness exists and is tested with fakes, but it
 has not been run on a real corpus with a hand-reviewed question set. Whether hybrid search,
 reranking and contextual retrieval actually help on this project's documents is what that run
 will measure; until then, treat them as options, not proven improvements. Results will be
 added to a Results section here, whatever they turn out to be.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Clients
+    CLI["ttd CLI"]
+    UI["Streamlit page"]
+    MCP["MCP clients"]
+  end
+  AG["LangGraph agent<br/>route, rewrite, retrieve,<br/>answer, verify"]
+  RET["Retrieval<br/>vector + keyword, RRF, rerank"]
+  PG[("Postgres + pgvector")]
+  LLM["OpenAI-compatible LLM"]
+  CLI --> AG
+  UI --> AG
+  MCP --> RET
+  MCP --> AG
+  AG --> RET
+  AG --> LLM
+  RET --> PG
+```
+
+More diagrams (the agent graph, the deployment) are in [docs/architecture.md](docs/architecture.md);
+the reasons behind the main choices are in [docs/decisions.md](docs/decisions.md).
 
 ## Requirements
 
@@ -131,8 +162,12 @@ a snippet. A line below it shows where the time went (embedding, each query, fus
 - **Reranking** is optional. A cross-encoder (`BAAI/bge-reranker-v2-m3`, int8) reads the query
   and each of the top `RERANK_TOP_N` fused chunks together and rescores them. It is slower than
   plain search, since every pair needs a model pass, but it can fix ordering mistakes.
-- **Keyword search** uses the `simple` Postgres text configuration and `websearch_to_tsquery`,
-  which requires every query word to appear in the chunk.
+- **Keyword search** uses the `simple` Postgres text configuration. A chunk matches if it holds
+  *any* query word, and chunks are ranked BM25-style: each query word adds its rarity (idf), with
+  diminishing returns for repeats. Words found in more than `KEYWORD_MAX_DOC_FREQ` (25%) of all
+  chunks are ignored. A query containing a double quote uses exact websearch matching
+  (phrases, AND). The first version required every query word to appear in one chunk, which
+  found nothing for full-sentence questions (see the baseline results).
 
 ## Contextual retrieval
 
@@ -163,6 +198,66 @@ Things worth knowing:
   can write plausible but wrong contexts, and those would make search worse.
 - It is a trade-off, not a free upgrade. Whether it improves retrieval on your documents is
   something the evaluation measures; do not assume it does.
+
+## MCP server
+
+The same retrieval core is available to MCP clients such as Claude Desktop and Cursor over
+stdio. Five tools: `search_knowledge`, `get_document`, `list_sources` and `ask_knowledge` (read-only; the
+last one runs the agent below) and `save_note` (the only tool that changes your documents). Documents are also exposed as `kb://documents/{id}`.
+
+```bash
+uv run python scripts/mcp_smoke.py      # start the server and call its tools, like a client
+uv run python -m talk_to_documents.mcp_server   # what a client starts
+```
+
+Everything the server returns from storage is wrapped in `<untrusted_content>` tags and
+labelled as data, and ingest flags documents that contain instruction-like text. These
+reduce the risk of prompt injection; they do not remove it. Full tool reference, the Claude
+Desktop configuration and troubleshooting are in [docs/mcp.md](docs/mcp.md).
+
+## Asking questions (the agent)
+
+```bash
+uv run ttd ask "How long are nightly backups kept?"    # a cited answer with a support check
+uv run ttd ask "..." --steps                            # show what each step did
+uv run ttd chat                                         # a conversation; /save stores it
+uv run ttd stats                                        # latency, cost and outcomes so far
+```
+
+The agent is a small [LangGraph](https://langchain-ai.github.io/langgraph/) graph: it decides
+whether to search, writes search queries, retrieves and reranks, answers only from the
+retrieved passages with `[c1]`-style citations, then checks every claim against the cited
+passages. If a claim is unsupported, or nothing was found, it rewrites the queries and tries
+once more; after that it returns the answer with a caveat, or says it could not find the answer.
+Every answer carries a status: `verified`, `unverified`, `unchecked`, `abstained` or `direct`.
+The agent has no tools that change anything. Details, settings, tracing and limits are in
+[docs/agent.md](docs/agent.md). It needs an LLM (see [Using an LLM](#using-an-llm)) and makes
+four or more model calls per question, so it is slower than `ttd search`.
+
+## Web UI
+
+```bash
+make up        # database
+make ui        # http://localhost:8501 (same as: uv run ttd ui)
+```
+
+Upload files, ask questions, see citations and whether each answer was checked against its
+sources, filter by source type, delete documents and save a conversation. It runs the same
+agent as `ttd ask`. Answers are shown with markdown images and HTML removed, so a poisoned
+document cannot make the browser send your data to another site. `DEMO_MODE=1` makes the page
+read-only with per-visitor and daily limits (cost protection, not security).
+Docker (`make app`), demo mode and the security decisions are in [docs/deploy.md](docs/deploy.md).
+
+## Results
+
+<!-- RESULTS:START -->
+
+No evaluation results are published yet. Run `make eval` and `make eval-agent`, then `make readme-results`.
+
+<!-- RESULTS:END -->
+
+The numbers above are copied from `results/` by `make readme-results`. Read the limits listed
+under [Evaluation](#evaluation) before drawing conclusions.
 
 ## Evaluation
 
@@ -197,6 +292,7 @@ gold passage and the correct behaviour is to say the answer is not in the docume
 ```bash
 uv run python scripts/fetch_corpus.py   # download the corpus listed in data/corpus.csv
 uv run ttd ingest data/corpus           # plain ingest (databases A to D use this)
+make ctx-db                             # creates the empty database ttd_ctx (once)
 DATABASE_URL=postgresql://ttd:ttd@localhost:5433/ttd_ctx CONTEXTUAL=1 \
   uv run ttd db init                    # once, then:
 DATABASE_URL=postgresql://ttd:ttd@localhost:5433/ttd_ctx CONTEXTUAL=1 \
@@ -223,6 +319,13 @@ are cheap and answers do not drift.
   Use `JUDGE_LLM_*` to point the judge at a different, stronger model when you can.
 - The corpus is not committed. `data/corpus.csv` lists each source, licence and language, and
   `scripts/fetch_corpus.py` downloads it, so the setup can be reproduced.
+
+## Deploying
+
+`make app` runs the page in Docker on your machine. `infra/terraform` creates a small Oracle Cloud
+Arm server that runs the same stack in demo mode behind Caddy. Steps, limits and what is not
+covered (backups, rate limiting) are in [docs/deploy.md](docs/deploy.md). Treat a public demo as
+exposed: use a hosted model with a spend cap and a public demo corpus only.
 
 ## Using an LLM
 
@@ -272,6 +375,7 @@ every setting with its default; the important ones are:
 | `DATABASE_URL` | `postgresql://ttd:ttd@localhost:5433/ttd` | Postgres connection. Development credentials only. |
 | `EMBED_MODEL` | `intfloat/multilingual-e5-large` | Embedding model (1024 dimensions). The schema in `schema.sql` must match its dimension. |
 | `FTS_CONFIG` | `simple` | Postgres text search configuration used for keyword search. |
+| `KEYWORD_MAX_DOC_FREQ` | `0.25` | Keyword search ignores query words found in more than this share of all chunks. |
 | `CHUNK_TARGET_TOKENS` | `350` | Target chunk size, measured with the embedding model's tokenizer. |
 | `CHUNK_OVERLAP_TOKENS` | `50` | Overlap between neighbouring chunks. |
 | `MAX_UPLOAD_MB` | `10` | Largest file accepted. |
@@ -282,6 +386,13 @@ every setting with its default; the important ones are:
 | `RERANK_TOP_N` | `20` | How many fused hits the reranker scores. |
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | none | Any OpenAI-compatible endpoint. Only used by features that call an LLM. |
 | `LLM_TIMEOUT_SECONDS` | `120` | Per-request timeout. |
+| `MAX_UPLOAD_FILES` | `10` | Most files accepted in one upload in the web page. |
+| `DEMO_MODE` | `0` | `1`: read-only page with limits. Related: `DEMO_SESSION_MIN_INTERVAL_SECONDS`, `DEMO_SESSION_QUERIES_PER_HOUR`, `DEMO_DAILY_QUERIES`, `DEMO_DAILY_SPEND_CAP` (see [docs/deploy.md](docs/deploy.md)). |
+| `LLM_BASE_URL_DOCKER` | empty | Docker only: the model server as seen from a container, e.g. `http://host.docker.internal:8080/v1`. |
+| `MCP_ALLOW_SAVE` | `1` | Set to `0` to hide the `save_note` tool from MCP clients. |
+| `AGENT_ROUTE`, `AGENT_VERIFY`, `AGENT_RERANK`, `AGENT_RETRY_ON_ABSTAIN` | `1` | Switch off the route step, the support check, reranking, or the retry when nothing is found. |
+| `AGENT_MAX_ATTEMPTS`, `AGENT_MAX_QUERIES`, `AGENT_TOP_K` | `2`, `3`, `6` | Answer attempts per question, search queries per attempt, passages given to the model. |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | `0`, empty, `talk_to_documents` | Optional tracing. Traces contain your questions and document text; LangSmith is a cloud service. |
 | `JUDGE_LLM_BASE_URL`, `JUDGE_LLM_API_KEY`, `JUDGE_LLM_MODEL` | empty | LLM used to judge answers. Each empty value falls back to the matching `LLM_*` value. |
 | `LLM_PRICE_IN_PER_MTOK`, `LLM_PRICE_OUT_PER_MTOK` | `0` | Optional prices per million tokens, used to report cost per query. |
 | `CONTEXTUAL` | `0` | Set to `1` to add LLM-written context at ingest. |
@@ -338,6 +449,15 @@ What each level covers:
   than to an unrelated sentence, that chunks stay under the token limit, and that the reranker
   puts a relevant passage first.
 - **LLM tests** send a couple of tiny requests to your configured server.
+- **MCP contract tests** start the server in-process, connect a real MCP client, and call each
+  tool: results are wrapped, bad arguments become clean errors, documents cannot close the
+  untrusted-content wrapper, notes save and are found again, paging covers the whole text.
+- **Agent tests** run the graph with a scripted model and a fake retriever: the happy path, a
+  retry after an unsupported claim, abstention, invented citations, unusable JSON from the
+  model, switching steps off, and that retrieved text reaches the prompt wrapped as untrusted.
+  Integration tests add real retrieval, the query log, saved chats, the `ask_knowledge` tool
+  through a real MCP client, and the CLI commands.
+- **UI tests** drive the Streamlit page with Streamlit's own test runner and a scripted agent: answers, citations, history, abstention, model failure, images in answers, hostile document titles, save, delete confirmation, demo mode. Upload, rendering and guard logic have unit and integration tests. The file uploader itself is not covered by the test runner; it was checked once in a real browser.
 - **Evaluation tests** cover the metric functions, question-file validation, tolerant JSON
   extraction from LLM replies, the response cache, answer generation and judging with fake
   LLMs, aggregation and the report, and, against real Postgres, the retrieval evaluation loop.
@@ -355,6 +475,7 @@ uv run python scripts/llm_smoke.py                 # LLM endpoint and JSON relia
 uv run python scripts/preview_contexts.py FILE     # what contextual retrieval would write
 uv run python scripts/compare_modes.py QUERIES     # keyword vs vector vs hybrid vs rerank
 uv run python scripts/fetch_corpus.py              # download the evaluation corpus
+uv run python scripts/mcp_smoke.py                 # start the MCP server and call its tools
 ```
 
 `compare_modes.py` takes a text file with one query per line, optionally followed by a TAB and
@@ -370,6 +491,25 @@ src/talk_to_documents/
   db.py               connections, schema, listing and deleting documents
   llm.py              LLM client for any OpenAI-compatible endpoint, response cache
   llm_json.py         JSON replies from LLMs: tolerant extraction, retries
+  mcp_server.py       MCP server: tools, resource, input validation
+  security.py         untrusted-text wrapping and the injection scan
+  library.py          document text slices and listings
+  notes.py            saving notes
+  conversations.py    saving a chat: transcript plus an indexed summary
+  ui.py               the Streamlit page
+  uiservices.py       what the page calls (database, agent), one seam for tests
+  uploads.py          safe file names and ingest of uploaded files
+  render.py           safe display of answers and document titles
+  guards.py           demo-mode limits per session and per day
+  querylog.py         query_log rows and the numbers behind `ttd stats`
+  agent/
+    graph.py          the LangGraph graph: route, rewrite, retrieve, generate, verify, finalize
+    prompts.py        every prompt in one place
+    citations.py      parsing and checking [c1]-style citation markers
+    retriever.py      several queries, merged and reranked
+    runner.py         Agent.ask, logging, build_agent
+    tracing.py        LangSmith set-up and the LLM-call wrapper
+    answer.py         the result types
   schema.sql          tables and indexes
   ingest/
     parsers.py        PDF, Markdown, TXT to normalized text blocks
@@ -393,12 +533,19 @@ eval/
   answers.py          generation and judging for one question
   aggregate.py        per-configuration numbers
   report.py           results/eval.md
+  readme_results.py   copies results/*.md into the README results section
+  run_agent.py        runs the question set through the agent, writes results/agent.md
+  agent_report.py     the agent's numbers and its comparison with single-shot answers
+streamlit_app.py       entry point of the web page (outside the package on purpose)
+Dockerfile, docker-compose.yml, docker-compose.prod.yml, deploy/Caddyfile, .github/workflows/ci.yml
+infra/terraform/       Oracle Cloud Arm VM: network, firewall, instance, first-boot script
 tests/
   unit/               fast tests, no services needed
   integration/        needs Postgres
   model/              needs the real models
   llm/                needs your LLM endpoint
-scripts/              helper scripts (corpus fetching, model and LLM checks, previews)
+docs/                 MCP guide, agent guide, web UI and deployment guide, architecture, decisions, launch checklist
+scripts/              helper scripts (corpus fetching, model and LLM checks, previews, MCP smoke test)
 data/                 your documents (ignored by git)
 ```
 
@@ -417,23 +564,43 @@ data/                 your documents (ignored by git)
 | `401 Invalid or expired API key` from the LLM | The key in `.env` is wrong. Copy it again without spaces or quotes. |
 | `404 ... model ... downloaded but not loaded` | The server has the model on disk but is not serving it. Load it, and make sure `LLM_MODEL` names the model that is actually running. |
 | LLM connection error although the server is running | Wrong port in `LLM_BASE_URL`, or an old value exported in your shell. Check the port, then `unset LLM_BASE_URL LLM_API_KEY LLM_MODEL` or open a new terminal. |
+| `LLM returned an empty reply` | The model spent its token budget on reasoning (thinking) or the server returns text outside `content`. Start `llama-server` with `--reasoning-budget 0` or raise `max_tokens`; check with `scripts/llm_smoke.py`. |
+| `database "ttd_ctx" does not exist` | Run `make ctx-db` once, then `ttd db init` for that database. |
 | LLM replies are empty | The reply was cut off by `max_tokens`, or the server returns text outside `content`. Raise the limit and check the raw reply with `curl`. |
+| `ttd ask` says `unchecked` for every answer | The verify step could not get usable JSON from the model after two tries. Use a larger model, or accept unchecked answers with `--no-verify`. Run with `--steps` to see the failure. |
+| `ttd ask` abstains on questions you know the documents answer | Retrieval did not surface the passage. Compare `uv run ttd search "..."` and look at the `retrieve` step in `--steps`. The retry only rewrites queries; it cannot fix a keyword leg that matches nothing. |
+| `ask_knowledge` times out in the MCP client | The agent makes several model calls. Set `AGENT_VERIFY=0` or `AGENT_ROUTE=0` in `.env`, or use `search_knowledge`. |
+| `make app`: the page loads but answers fail with a connection error | Inside Docker `localhost` is the container. Set `LLM_BASE_URL_DOCKER=http://host.docker.internal:8080/v1` in `.env` and start `llama-server` with `--host 0.0.0.0`. |
+| `make app`: first question hangs for minutes | The models download into the `models` volume on first use (about 2.2 GB). Watch `docker compose logs -f app`. |
+| The upload box says 200MB per file | Streamlit was started directly, not through `ttd ui` / `make ui`, so `MAX_UPLOAD_MB` was not applied. |
+| `streamlit_app.py not found` from `ttd ui` | Run it from a checkout of the repository; the entry script sits at the repo root. |
 | Integration tests cannot connect | Run `make up` first. They use the same server as the app. |
 | `make test` runs LLM or database tests | `addopts` in `pyproject.toml` is out of date (see [Testing](#testing)). |
 
 ## Known limitations
 
+- The web page has no login. Run it locally, or use demo mode behind a reverse proxy with real rate limiting; never put your private documents behind a public link.
+- Docker, CI and Terraform have been checked for syntax and validity only; the first real build or `apply` may need small fixes.
+- The Terraform module deploys one server with no database backups.
 - Scanned PDFs without a text layer are rejected (no OCR).
 - Keyword search does not stem words (see design notes).
 - A multi-word keyword query requires every word to appear in the chunk.
 - Contextual retrieval depends on the quality of your LLM, and its benefit is unmeasured so far.
 - The evaluation set is small (30 questions) and has not been run on the real corpus yet.
 - Reranking adds noticeable latency, because every candidate needs a model pass.
+- The prompt-injection scan is a keyword heuristic. It misses cleverly worded attacks and can flag harmless text.
+- A document's text for `get_document` is rebuilt from its chunks, so neighbouring chunk overlaps can repeat a few sentences.
+- The MCP server has no authentication; it is meant for local stdio use only.
+- The agent's support check is a model reading the same passages as the model that answered,
+  so it can share that model's blind spots. It lowers the risk of unsupported answers; it does
+  not remove it. `ask_knowledge` answers are not wrapped as untrusted text.
+- One question costs four or more model calls plus a rerank pass: tens of seconds with a local
+  model. MCP clients may time out on `ask_knowledge`.
 - Local development credentials are hard-coded in `docker-compose.yml`. Do not expose this
   database to a network.
 - Embedding with a large model on CPU is slow for big document collections.
 
 ## Licence
 
-MIT. Documents you ingest remain subject to their own licences, which is why `data/` is not
+[MIT](LICENSE). Documents you ingest remain subject to their own licences, which is why `data/` is not
 committed.

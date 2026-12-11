@@ -88,3 +88,34 @@ def test_source_type_filter_applies_to_both_searches(corpus, fake_embedder):
 def test_unfiltered_search_still_works_with_null_filters(corpus, fake_embedder):
     assert len(vector_search(corpus, fake_embedder.embed_query('zebra'), k=10)) == 3
     assert len(keyword_search(corpus, 'zebra', k=10, fts_config='simple')) == 2
+
+
+def test_a_natural_language_question_finds_the_chunk_with_the_rare_words(corpus):
+    # the old AND query needed every word in one chunk and found nothing for a sentence
+    question = 'What is the animal that quagga and zebra are, and how does the question end?'
+    hits = keyword_search(corpus, question, k=5, fts_config='simple')
+    assert hits and hits[0].title == 'a'
+
+
+def test_words_found_in_most_chunks_are_ignored(
+    db_conn, fake_embedder, word_count, test_settings, tmp_path
+):
+    args = (db_conn, fake_embedder, word_count, test_settings)
+    for number in range(9):
+        add(tmp_path, f'f{number}.txt', f'common filler{number}', *args)
+    add(tmp_path, 'r.txt', 'common rareword', *args)
+    # "common" is in every chunk, so only the rare word selects results
+    hits = keyword_search(db_conn, 'the common rareword', k=20, fts_config='simple')
+    assert [h.title for h in hits] == ['r']
+    # a query made only of common words is not stripped to nothing
+    assert len(keyword_search(db_conn, 'common', k=20, fts_config='simple')) == 10
+
+
+def test_a_query_with_quotes_keeps_exact_phrase_matching(corpus):
+    assert [h.title for h in keyword_search(corpus, '"zebra quagga"', k=5)] == ['a']
+    assert keyword_search(corpus, '"quagga zebra"', k=5) == []  # the phrase in reverse order
+
+
+def test_a_query_of_unknown_words_or_nothing_returns_no_results(corpus):
+    assert keyword_search(corpus, 'xylophonist qwertyuiop', k=5, fts_config='simple') == []
+    assert keyword_search(corpus, '   ', k=5, fts_config='simple') == []

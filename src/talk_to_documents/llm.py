@@ -95,12 +95,35 @@ class OpenAICompatibleLLM:
             raise LLMError(f'LLM request failed: {exc}') from exc
 
         usage = response.usage
+        choice = response.choices[0]
+        text = choice.message.content or ''
+        if not text.strip():
+            raise LLMError(empty_reply_message(choice, max_tokens))
         return LLMResponse(
-            text=response.choices[0].message.content or '',
+            text=text,
             input_tokens=usage.prompt_tokens if usage else None,
             output_tokens=usage.completion_tokens if usage else None,
             seconds=perf_counter() - started,
         )
+
+
+def empty_reply_message(choice, max_tokens: int) -> str:
+    """Explain an empty reply. Reasoning models often spend the whole token budget on thinking."""
+    message = choice.message
+    extra = getattr(message, 'model_extra', None) or {}
+    thinking = getattr(message, 'reasoning_content', None) or extra.get('reasoning_content')
+    cut_off = getattr(choice, 'finish_reason', None) == 'length'
+    text = 'LLM returned an empty reply'
+    if cut_off:
+        text += f' (cut off by max_tokens={max_tokens} before any text)'
+    if thinking:
+        text += (
+            '. The model produced reasoning text but no answer: turn thinking off on the '
+            'server (llama-server: --reasoning-budget 0) or raise max_tokens'
+        )
+    elif cut_off:
+        text += '. Raise max_tokens'
+    return text
 
 
 def get_llm(settings: Settings = default_settings) -> OpenAICompatibleLLM:
@@ -143,6 +166,8 @@ class CachedLLM:
             for line in self.path.read_text(encoding='utf-8').splitlines():
                 try:
                     row = json.loads(line)
+                    if not str(row['text']).strip():
+                        continue  # an empty reply is a failure, never a result worth keeping
                     self._data[row['key']] = LLMResponse(
                         row['text'], row['input_tokens'], row['output_tokens'], row['seconds']
                     )
@@ -170,6 +195,8 @@ class CachedLLM:
 
         response = self.inner.complete(system, user, max_tokens, temperature, model)
         self.calls += 1
+        if not response.text.strip():
+            return response  # do not remember empty replies
         self._data[key] = response
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)

@@ -59,12 +59,13 @@ def test_each_configuration_scores_as_designed(corpus, fake_embedder, fake_reran
     hybrid, _ = run(corpus, fake_embedder, fake_reranker, test_settings, 'C')
     reranked, _ = run(corpus, fake_embedder, fake_reranker, test_settings, 'D')
 
-    # q1: keyword needs both words (only a.txt has them); vector prefers b.txt, then a.txt
+    # q1: keyword ranks a.txt first (both words); vector prefers b.txt, then a.txt
     assert by_id(keyword)['q1']['rank'] == 1
     assert by_id(vector)['q1']['rank'] == 2 and by_id(vector)['q1']['hit5']
     assert not by_id(vector)['q1']['hit1']
     assert by_id(vector)['q1']['rr'] == 0.5
-    assert by_id(hybrid)['q1']['rank'] == 1  # found by both lists: fused first
+    # keyword (any word) lists a then b, vector lists b then a: an exact tie in the fusion
+    assert by_id(hybrid)['q1']['rank'] in (1, 2) and by_id(hybrid)['q1']['hit5']
     assert by_id(reranked)['q1']['rank'] == 1 and by_id(reranked)['q1']['recall5'] == 1.0
 
     # the unanswerable question is retrieved (for generation) but never counted
@@ -84,7 +85,7 @@ def test_rows_are_self_contained_and_carry_diagnostics(
         assert key in row
     assert row['doc_hit5'] is True
     assert row['timings']['total_ms'] > 0 and row['timings']['embed_ms'] > 0
-    assert row['top'][0]['document'] == 'a.txt'
+    assert {t['document'] for t in row['top'][:2]} == {'a.txt', 'b.txt'}
     assert set(chunks) == {'q1', 'q2', 'q3'}
     assert {'document', 'content', 'page'} <= set(chunks['q1'][0])
 

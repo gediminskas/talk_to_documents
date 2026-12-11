@@ -82,19 +82,50 @@ def reply_for(system, user):
     )
 
 
-def test_draft_candidates_marks_every_fifth_as_cross_language():
-    chunks = [
-        {'chunk_id': str(i), 'document': f'd{i}.md', 'title': 't', 'content': CHUNK}
-        for i in range(1, 6)
+def numbered_chunks(count):
+    return [
+        {
+            'chunk_id': str(i),
+            'document': f'd{i}.md',
+            'title': 't',
+            'content': f'Database number {i} listens on port 543{i} on the host machine, kept '
+            f'apart from any local installation. ' + 'Filler sentence for length. ' * 12,
+        }
+        for i in range(1, count + 1)
     ]
-    llm = FakeLLM(reply=reply_for)
+
+
+def numbered_reply(system, user):
+    number = user.split('Database number ')[1].split(' ')[0]
+    return json.dumps(
+        {
+            'question': f'Which host port does instance {number} avoid clashing on?',
+            'quote': f'Database number {number} listens on port 543{number} on the host machine, '
+            'kept apart from any local installation.',
+            'answer': 'A separate port.',
+        }
+    )
+
+
+def test_draft_candidates_marks_every_fifth_as_cross_language():
+    chunks = numbered_chunks(5)
+    llm = FakeLLM(reply=numbered_reply)
     candidates, discarded = draft_candidates(llm, chunks, cross_every=5)
     assert len(candidates) == 5 and discarded == []
     assert [c['type'] for c in candidates] == ['single'] * 4 + ['cross_language']
     assert [c['language'] for c in candidates] == ['en'] * 4 + ['lt']  # source is English
     assert 'Lithuanian' in llm.calls[4]['user'] and 'English' in llm.calls[0]['user']
-    assert candidates[0]['gold'] == [{'document': 'd1.md', 'passage': QUOTE}]
+    assert candidates[0]['gold'][0]['document'] == 'd1.md'
     assert candidates[0]['id'] == 'draft-001' and candidates[0]['split'] == ''
+    assert candidates[0]['chunk'] == chunks[0]['content'] and candidates[0]['chunk_id'] == '1'
+
+
+def test_duplicate_questions_and_quotes_are_discarded():
+    chunks = [
+        {'chunk_id': str(i), 'document': f'd{i}.md', 'title': 't', 'content': CHUNK} for i in (1, 2)
+    ]
+    candidates, discarded = draft_candidates(FakeLLM(reply=reply_for), chunks)
+    assert len(candidates) == 1 and 'duplicate' in discarded[0]
 
 
 def test_failed_and_invalid_candidates_are_discarded_with_a_reason():
@@ -121,3 +152,17 @@ def test_review_markdown_lists_every_candidate():
     candidates, _ = draft_candidates(FakeLLM(reply=reply_for), chunks)
     text = render_review_markdown(candidates)
     assert '## draft-001' in text and 'Port 5433.' in text and 'a.md' in text
+
+
+def test_a_broken_server_stops_the_run_after_five_failures():
+    from talk_to_documents.llm import LLMError
+
+    class Broken:
+        calls = 0
+
+        def complete(self, *args, **kwargs):
+            Broken.calls += 1
+            raise LLMError('LLM returned an empty reply')
+
+    candidates, discarded = draft_candidates(Broken(), numbered_chunks(20))
+    assert candidates == [] and Broken.calls == 5 and 'stopped after 5' in discarded[-1]

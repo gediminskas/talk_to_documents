@@ -58,3 +58,16 @@ def test_works_without_a_file_and_ignores_damaged_lines(tmp_path):
     path = tmp_path / 'c.jsonl'
     path.write_text('garbage line\n')
     assert CachedLLM(CountingLLM(), path, model_name='m').complete('s', 'u').text
+
+
+def test_empty_replies_are_not_loaded_from_an_old_cache(tmp_path):
+    import json
+
+    from talk_to_documents.llm import CachedLLM
+
+    path = tmp_path / 'c.jsonl'
+    path.write_text(
+        json.dumps({'key': 'k', 'text': '  ', 'input_tokens': 1, 'output_tokens': 0, 'seconds': 0})
+        + '\n'
+    )
+    assert CachedLLM(object(), path)._data == {}

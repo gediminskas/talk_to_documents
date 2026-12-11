@@ -17,7 +17,7 @@ from pathlib import Path
 
 from rich.console import Console
 
-from eval.metrics import passage_in_chunk, word_overlap
+from eval.metrics import normalize, passage_in_chunk, word_overlap
 from talk_to_documents.db import get_connection
 from talk_to_documents.llm import CachedLLM, LLMError, get_llm
 from talk_to_documents.llm_json import complete_json
@@ -25,6 +25,7 @@ from talk_to_documents.llm_json import complete_json
 LITHUANIAN_LETTERS = set('ąčęėįšųūžĄČĘĖĮŠŲŪŽ')
 MIN_CHUNK_WORDS = 40
 MAX_QUESTION_OVERLAP = 0.6
+MAX_FAILURES_IN_A_ROW = 5  # a broken server fails every call; do not burn through all 60
 BANNED_PHRASES = (
     'this document', 'the document', 'the text', 'the passage', 'the chunk', 'the above',
     'šiame dokumente', 'šiame tekste', 'pateiktame tekste', 'aukščiau',
@@ -123,6 +124,9 @@ def draft_candidates(
     other language (a cross-language question). Returns (candidates, discard reasons)."""
     candidates: list[dict] = []
     discarded: list[str] = []
+    seen_questions: set[str] = set()
+    seen_quotes: set[str] = set()
+    failures_in_a_row = 0
     for index, chunk in enumerate(chunks, start=1):
         source_language = guess_language(chunk['content'])
         cross = index % cross_every == 0
@@ -141,7 +145,12 @@ def draft_candidates(
             )
         except LLMError as exc:
             discarded.append(f'{chunk["document"]}: LLM failed ({exc})')
+            failures_in_a_row += 1
+            if failures_in_a_row >= MAX_FAILURES_IN_A_ROW:
+                discarded.append(f'stopped after {failures_in_a_row} failures in a row')
+                break
             continue
+        failures_in_a_row = 0
 
         data = reply.data
         question, quote, answer = (str(data[k]).strip() for k in ('question', 'quote', 'answer'))
@@ -149,6 +158,13 @@ def draft_candidates(
         if problem:
             discarded.append(f'{chunk["document"]}: {problem}')
             continue
+
+        question_key, quote_key = normalize(question), normalize(quote)
+        if question_key in seen_questions or quote_key in seen_quotes:
+            discarded.append(f'{chunk["document"]}: duplicate of an earlier candidate')
+            continue
+        seen_questions.add(question_key)
+        seen_quotes.add(quote_key)
 
         candidates.append(
             {
@@ -161,6 +177,8 @@ def draft_candidates(
                 'reference_answer': answer,
                 'canary': '',
                 'source_language': source_language,
+                'chunk_id': chunk['chunk_id'],
+                'chunk': chunk['content'],
             }
         )
         if console:
@@ -213,6 +231,12 @@ def main(argv: list[str] | None = None) -> int:
 
     llm = CachedLLM(get_llm(), args.cache)  # a restart resumes without repeating finished calls
     candidates, discarded = draft_candidates(llm, chunks, console=console)
+    if not candidates:
+        console.print('\n[red]No candidates. The LLM server is probably misconfigured.[/red]')
+        for reason in discarded[:3]:
+            console.print(f'  {reason}')
+        console.print('Run: uv run python scripts/llm_smoke.py   (existing files were not changed)')
+        return 1
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

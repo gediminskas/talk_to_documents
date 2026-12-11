@@ -3,7 +3,7 @@
 ## Setup
 
 - **Date:** 2026-12-11
-- **Git commit:** b43ecc4
+- **Git commit:** a41722f
 - **Questions:** 30 (27 answerable, 3 unanswerable)
 - **Embedding model:** intfloat/multilingual-e5-large
 - **Reranker:** BAAI/bge-reranker-v2-m3-int8
@@ -18,11 +18,11 @@
 
 | Configuration | Hit@5 | Recall@5 | MRR@10 | Faithfulness | Correctness | Abstention | p50 ms | p95 ms | Cost/query |
 |---|---|---|---|---|---|---|---|---|---|
-| A: keyword only | 18/27 (67%) | 0.63 | 0.46 | - | - | - | 62 | 101 | - |
-| B: vector only | 20/27 (74%) | 0.72 | 0.62 | - | - | - | 26 | 36 | - |
-| C: hybrid (RRF) | 19/27 (70%) | 0.67 | 0.59 | - | - | - | 89 | 143 | - |
-| D: hybrid + rerank | 22/27 (81%) | 0.80 | 0.76 | - | - | - | 2784 | 3162 | - |
-| E: hybrid + rerank + contextual | 22/27 (81%) | 0.80 | 0.76 | - | - | - | 2869 | 3293 | - |
+| A: keyword only | 18/27 (67%) | 0.63 | 0.46 | - | - | - | 59 | 102 | - |
+| B: vector only | 20/27 (74%) | 0.72 | 0.62 | - | - | - | 24 | 33 | - |
+| C: hybrid (RRF) | 19/27 (70%) | 0.67 | 0.59 | 0.95 (n=21) | 0.70 (n=27) | 3/3 (100%) | 91 | 149 | free |
+| D: hybrid + rerank | 22/27 (81%) | 0.80 | 0.76 | 1.00 (n=22) | 0.78 (n=27) | 3/3 (100%) | 2940 | 3440 | free |
+| E: hybrid + rerank + contextual | 22/27 (81%) | 0.80 | 0.76 | 1.00 (n=23) | 0.80 (n=27) | 3/3 (100%) | 2863 | 3305 | free |
 
 Hit@5: the answer passage is in the top 5 chunks (over answerable questions). Recall@5: share of gold passages found in the top 5. MRR@10: mean reciprocal rank of the first hit, cut off at 10. Abstention: unanswerable questions that correctly returned NOT_FOUND. Dashes mean the metric was not computed for that configuration.
 
@@ -32,9 +32,9 @@ Hit@5: the answer passage is in the top 5 chunks (over answerable questions). Re
 |---|---|---|---|---|---|
 | A: keyword only | 9/27 (33%) | 20/27 (74%) | 22/27 (81%) | - | - |
 | B: vector only | 14/27 (52%) | 22/27 (81%) | 25/27 (93%) | - | - |
-| C: hybrid (RRF) | 13/27 (48%) | 23/27 (85%) | 26/27 (96%) | - | - |
-| D: hybrid + rerank | 19/27 (70%) | 25/27 (93%) | 26/27 (96%) | - | - |
-| E: hybrid + rerank + contextual | 19/27 (70%) | 25/27 (93%) | 25/27 (93%) | - | - |
+| C: hybrid (RRF) | 13/27 (48%) | 23/27 (85%) | 26/27 (96%) | 6/27 (22%) | 2/2 (100%) |
+| D: hybrid + rerank | 19/27 (70%) | 25/27 (93%) | 26/27 (96%) | 5/27 (19%) | 2/2 (100%) |
+| E: hybrid + rerank + contextual | 19/27 (70%) | 25/27 (93%) | 25/27 (93%) | 4/27 (15%) | 2/2 (100%) |
 
 Document hit@5 is lenient: the right document is in the top 5, even if the answer passage is not. A large gap between it and Hit@5 points at chunking, not ranking.
 

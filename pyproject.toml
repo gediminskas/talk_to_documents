@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "fastembed>=0.9.1",
+    "mcp>=2.3,<3",
     "openai>=3.46.0",
     "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.8",
@@ -24,6 +25,7 @@ dependencies = [
 
 [project.scripts]
 ttd = "talk_to_documents.cli:app"
+ttd-mcp = "talk_to_documents.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]

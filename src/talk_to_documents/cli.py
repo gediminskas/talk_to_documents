@@ -105,6 +105,12 @@ def ingest(
 
     for outcome in failures:
         console.print(f'[red]{outcome.path.name}:[/red] {outcome.error}')
+    for outcome in outcomes:
+        if outcome.result and outcome.result.injection_flag:
+            console.print(
+                f'[yellow]warning:[/yellow] {outcome.path.name} contains instruction-like text '
+                '(possible prompt injection). It was ingested; treat its content as untrusted.'
+            )
     if not outcomes:
         console.print('No supported files found (.pdf, .md, .txt).')
     if failures:

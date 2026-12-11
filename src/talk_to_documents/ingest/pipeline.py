@@ -27,6 +27,7 @@ from talk_to_documents.ingest.contextual import (
 )
 from talk_to_documents.ingest.parser import ALLOWED_EXTENSIONS, ParseError, parse_file
 from talk_to_documents.llm import LLM
+from talk_to_documents.security import scan_injection
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +47,7 @@ class IngestResult:
     chunks: int
     seconds: float
     contexts: int = 0  # chunks that received an LLM-written context
+    injection_flag: bool = False  # the text contains instruction-like phrases
 
 
 @dataclass(frozen=True)
@@ -140,6 +142,10 @@ def ingest_file(
         raise ParseError(f'{path.name}: produced no chunks')
 
     metadata: dict = {'blocks': len(parsed.blocks), 'chunks': len(chunks)}
+    injection_matches = scan_injection('\n'.join(block.text for block in parsed.blocks))
+    if injection_matches:
+        logger.warning('%s contains instruction-like text: %s', path.name, injection_matches)
+    metadata.update(injection_flag=bool(injection_matches), injection_matches=injection_matches)
     contexts = [''] * len(chunks)
     use_contextual = settings.contextual if contextual is None else contextual
     if use_contextual:
@@ -232,6 +238,7 @@ def ingest_file(
         len(chunks),
         perf_counter() - started,
         contexts=sum(1 for ctx in contexts if ctx),
+        injection_flag=bool(injection_matches),
     )
     logger.info('ingested %s: %d chunks in %.1fs', path.name, result.chunks, result.seconds)
     return result
